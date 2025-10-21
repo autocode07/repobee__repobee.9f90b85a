@@ -55,10 +55,15 @@ def _insert_user_and_token(https_url: str, user: str, token: str) -> str:
 
 def captured_run(*args, **kwargs):
     """Run a subprocess and capture the output."""
-    proc = subprocess.run(
-        *args, **kwargs, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-    )
-    return proc.returncode, proc.stdout, proc.stderr
+    # Set default values for capturing output
+    kwargs.setdefault('capture_output', True)
+    kwargs.setdefault('text', True)
+    
+    # Run the subprocess
+    result = subprocess.run(*args, **kwargs)
+    
+    # Return (return_code, stdout, stderr)
+    return result.returncode, result.stdout, result.stderr
 
 
 def clone_single(
