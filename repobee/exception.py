@@ -102,8 +102,11 @@ class PushFailedError(GitError):
     """An error to raise when pushing to a remote fails."""
 
     def __init__(self, msg: str, returncode: int, stderr: bytes, url: str):
+        """TODO: Implement this function"""
+        super().__init__(msg)
+        self.returncode = returncode
+        self.stderr = stderr
         self.url = url
-        super().__init__(msg, returncode, stderr)
 
 
 class PluginError(RepoBeeException):
