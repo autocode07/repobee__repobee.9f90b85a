@@ -215,8 +215,6 @@ def _push_no_retry(
         for exc in _batch_execution(_push_async, push_tuples, user, token)
         if isinstance(exc, exception.PushFailedError)
     ]
-
-
 def push(
     push_tuples: Iterable[Push], user: str, token: str, tries: int = 3
 ) -> List[str]:
@@ -235,8 +233,6 @@ def push(
         urls to which pushes failed with exception.PushFailedError. Other
         errors are only logged.
     """
-    if tries < 1:
-        raise ValueError("tries must be larger than 0")
     # confusing, but failed_pts needs an initial value
     failed_pts = list(push_tuples)
     for i in range(tries):
@@ -246,6 +242,8 @@ def push(
         if not failed_pts:
             break
         LOGGER.warning("{} pushes failed ...".format(len(failed_pts)))
+
+    return [pt.repo_url for pt in failed_pts]
 
     return [pt.repo_url for pt in failed_pts]
 
