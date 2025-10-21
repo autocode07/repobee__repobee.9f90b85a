@@ -331,12 +331,8 @@ def open_issue(
     api.open_issue(issue.title, issue.body, repo_names)
 
 
-def close_issue(
-    title_regex: str,
-    master_repo_names: Iterable[str],
-    students: Iterable[tuples.Group],
-    api: GitHubAPI,
-) -> None:
+def close_issue(title_regex: str, master_repo_names: Iterable[str],
+    students: Iterable[tuples.Group], api: GitHubAPI) ->None:
     """Close issues whose titles match the title_regex in student repos.
 
     Args:
