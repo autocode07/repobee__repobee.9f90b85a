@@ -20,10 +20,17 @@ def read_issue(issue_path: str) -> tuples.Issue:
     Args:
         issue_path: Local path to textfile with an issue.
     """
-    if not os.path.isfile(issue_path):
-        raise ValueError("{} is not a file".format(issue_path))
-    with open(issue_path, "r", encoding=sys.getdefaultencoding()) as file:
-        return tuples.Issue(file.readline().strip(), file.read())
+    with open(issue_path, 'r', encoding='utf-8') as file:
+        content = file.read().strip()
+    
+    if not content:
+        return tuples.Issue(title="", body="")
+    
+    lines = content.split('\n')
+    title = lines[0] if lines else ""
+    body = '\n'.join(lines[1:]) if len(lines) > 1 else ""
+    
+    return tuples.Issue(title=title, body=body)
 
 
 def generate_repo_name(team_name: str, master_repo_name: str) -> str:
